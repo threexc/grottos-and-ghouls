@@ -149,7 +149,7 @@ Characters begin with 6+CON HP.
 Each character has 10+STR slots in their inventory. A slot may carry about 200
 coins or what can be held in 1 hand.
 
-Gain 3d6 GP.
+Gain 3d6 SP.
 
 == Ancestry
 Ancestry grounds your character in the game world. It often says more about how
@@ -273,7 +273,7 @@ they've damaged you).
 you symbolize them in word and action. Gain the "Diplomacy" skill. When in solo
 combat against an enemy, gain +1 AC.
 
-#strong[Indomitable]: Once per day (assuming you have rested), you may choose to do one of the following:
+#strong[Indomitable]: Once per rest you may choose to either:
 
 #enum(numbering: "1.", tight: true,
   [Recover 1d6+[templates] hit points],
@@ -288,11 +288,11 @@ combat against an enemy, gain +1 AC.
 you the Omen for an encounter, you can choose to reroll the encounter and get a
 different Omen. You have a 50% chance to act even in surprise rounds.
 
-#strong[Crippling Strike]: When you hit an enemy, you may deal 1 damage instead
+#strong[Crippling Strike]: When you hit an enemy, you may deal minimum damage instead
 of rolling. If you do, choose one:
 
 #enum(numbering: "1.", tight: true,
-  [The enemy's next attack only deals 1 damage],
+  [The enemy's next attack only deals minimum damage],
   [If appropriate, you can apply an Injury from the Death and Dismemberment (page #pg(<death_and_dismemberment>)) section to them])
 
 
@@ -307,7 +307,7 @@ of rolling. If you do, choose one:
   [1 Talent, Backstab],
   [Luck, +1 Talent],
   [Backstab 2d6, +1 Talent],
-  [Connections, +1 Talent])
+  [The Great Escape, +1 Talent])
 
 #strong[Talents]: A rogue with a talent simply succeeds at the named task if possible.
 
@@ -325,7 +325,7 @@ They may also attempt the related gambit (in italics) by rolling a d6, succeedin
 
 #strong[Luck]: You gain a number of Luck Points equal to your Rogue Templates. After you roll a dice, you may spend a luck point to change the dice’s result as you please. Luck is regained when you rest.
 
-#strong[Connections]: In any city you enter, you know how to find criminal enterprises, and can recruit d4 ½ HD thugs to help with a job taking no longer than a day. They expect 1 GP each.
+#strong[The Great Escape]: Once per adventure, you can choose to completely ignore a negative outcome from an event. This can be a deadly attack, a magic spell, or an unfortunate roll when doing something risky like walking a tightrope over a bottomless pit. However, this may have consequences later, which the Referee will decide.
 
 #colbreak()
 
@@ -336,10 +336,11 @@ They may also attempt the related gambit (in italics) by rolling a d6, succeedin
 #emph["No, no, the song goes that the duke drowned in the moat. Nobody said
   which moat..."]
 
-#strong[Well-Travelled]: Gain the "Lore" skill. Once per session, you may
-declare that you've heard a rumor about the current location, person, or
-object. Tell the Referee the rumor. They roll 1d6: on 1-2 it is true, on 3-4 it
-is partly true, and on 5-6 it is false in a way that matters.
+#strong[Well-Travelled]: Gain the "Lore" skill. Once per adventure, you can
+declare that an encounter's reaction roll will be made with advantage. People
+may recognize you (or that you're talented, at least) and give you discounts on
+goods and services, although they'll expect you to grace them with your
+presence, perform for them, and so on. It gets tiring.
 
 #strong[Showstopper]: Instead of attacking, perform (sing, recite, insult,
 juggle). Each enemy that can see or hear you must save or be distracted until
@@ -353,10 +354,10 @@ the start of your next turn. While distracted:
 
 #emph["Thirty of them, maybe more. Two on the wall, and one of those is asleep."]
 
-#strong[Point]: Gain the "Recon" skill. When you scout ahead alone, the Referee
-tells you one true detail about what you find (numbers, a guard rotation, an
-exit). If you are detected, you can always get back to the party before the
-enemies act, unless you are cornered.
+#strong[Take Point]: Gain the "Recon" skill. When you scout ahead alone, the
+Referee tells you one true detail about what you find (numbers, a guard
+rotation, an exit). If you are detected, you can always get back to the party
+before the enemies act, unless you are cornered.
 
 #strong[Vanish]: After you attack, you may immediately attempt the Sneak gambit
 to disappear from view, even if you don't have the Hide talent (roll 6+ in that
@@ -406,8 +407,8 @@ Spells may reference the number of \[dice\] rolled, or \[sum\], \[highest\], or
 
 #strong[Spell Focus]: You have a spell focus, which is the medium you draw
 magical power from. It is defined by your archetype and provides a unique
-ability. If you lose it, you can still cast spells, but you can't use any new
-ones until you replace it.
+ability. If you lose it, the only spells you can cast until it's replaced are
+your school's cantrip and the last one you used.
 
 #strong[School]: You learned the fundamentals of a magic school from someone,
 who learned it from someone, who learned it from someone... Your spell focus
@@ -443,27 +444,38 @@ rolling it.
 #strong[Spell Focus]: Your own body. You may regain a spent MD by taking 1 Fatigue.
 
 #strong[Wild Surge]: When you roll doubles on MD, you gain no Fatigue. Instead,
-choose one: the spell’s \[dice\] counts as 1 higher, or regain 1 spent MD.
-Triples still misfire.
+roll 1d6 and consult the table below. Triples still misfire.
+
+#enum(numbering: "1.", tight: true,
+  [The spell's \[dice\] counts as 1 higher],
+  [Regain 1 spent MD],
+  [The spell targets a different person or location, chosen at random],
+  [The spell fizzles out],
+  [Lose an extra MD, or take \[sum\] damage if you can't],
+  [Roll twice and take both results])
 
 === Warlock
 
 #emph["I feel your power. I am your vessel. I feel your power. I am your vessel..."]
 
-#strong[Spell Focus]: #emph[An ominous talisman. Grants +1 to your group's reaction rolls when visible. You always know where it is.]
+#strong[Spell Focus]: #emph[An ominous talisman. Grants +1 to your group's
+  reaction rolls when visible. You always know where it is.]
 
 #strong[Pact]: You are bound to ancient beings, willingly or otherwise. After a
 rest, you may spend one minute communing with them. Roll on the spell list of
-any school you choose. The resulting spell is considered known until you summon
-the familiar again. The familiar may grant more spells or other boons if you
-have something obscure, unique, or macabre to trade.
+any school you choose. The resulting spell and the cantrip from that list are
+considered known until you summon the spirit again. It may also grant more
+spells or other boons if you have something obscure, unique, or macabre to
+trade.
 
 === Wizard
 
-#emph["That's interesting. The enchantment's transmogrification rate is more than twice what we expected. Look here, in the appendix..."]
+#emph["That's interesting. The enchantment's transmogrification rate is more
+  than twice what we expected. Look here, in the appendix..."]
 
 #strong[Spell Focus]: A thick, esoteric tome. Reduce days required to scribe a
-spell by one.
+spell by one. You know the cantrip from a school of your choice (in addition to
+your own).
 
 #strong[Rote Study]: At character creation, pick one of your known spells.
 Whenever you cast it, you recover MD on rolls of 4 or less, even if another
@@ -478,11 +490,11 @@ effect would make recovery more difficult or impossible.
 
 #enum(tight: true,
   [Deflection],
-  [Detect Magic],
   [Dispel Magic],
   [Enchant Tool],
   [Enlarge or Reduce],
   [Fireball],
+  [Flesh to Stone],
   [Floating Disc],
   [Knock or Lock],
   [Magic Missile],
@@ -525,8 +537,8 @@ effect would make recovery more difficult or impossible.
   [Clairvoyance],
   [Detect Evil],
   [Detect Emotions],
-  [Detect Magic],
   [Dreamwalk],
+  [Find Familiar],
   [Find the Path],
   [Premonitions],
   [Read Language],
@@ -759,7 +771,7 @@ prone may be #strong[pinned] as a subsequent contest.
 
 If senses are removed, checks relying on them automatically fail.
 
-== Rest
+== Rest and Sleep
 
 A character may rest once per day, restoring d6+Level HP, and removing 1
 Fatigue. This requires 1 hour of no strenuous actions #emph[#strong[and]]
@@ -769,6 +781,8 @@ A character may add their WIS to one party member’s healing roll each rest.
 
 If an encounter triggers during a rest, it happens before healing or resource
 renewal.
+
+A full night's sleep normally restores HP to full and removes 1 + CON Fatigue (minimum 1). However, Injuries persist for their specified duration (see the next section).
 
 #strong[Ability Score Damage] can only be removed with the aid of a healer.
 
@@ -921,7 +935,7 @@ of a permanent injury or halve the time to heal from a lingering wound. There’
 a 4-in-6 chance of success.
 
 #strong[Libraries]: A character may spend 100 SP after each adventure to
-#emph[study] a new skill at a library. A character may have 1+INT skills,
+#emph[study] a new skill at a library. A character may have 4+INT skills,
 minimum 1.
 
 #list(tight: true,
@@ -1138,38 +1152,38 @@ Referees #emph[may] allow melee weapons to have 1 extra effect based on their ty
 
 #strong[Unarmed], d2, STR/DEX
 
-#strong[Small Melee], ⅓ Slot, 3 GP, d4, STR/DEX
+#strong[Small Melee], ⅓ Slot, 5 SP, d4, STR/DEX
 
-#strong[Melee], 1 Slot, 7 GP, d6, STR/DEX, may use 2H to increase to d8 DMG
+#strong[Melee], 1 Slot, 10 SP, d6, STR/DEX, may use 2H to increase to d8 DMG
 
-#strong[Large Melee], 2 Slots, 15 GP, d10, STR, 2H
+#strong[Large Melee], 2 Slots, 25 SP, d10, STR, 2H
 
-#strong[Huge Melee], 4 Slots, 20 GP, d12, STR, 2H, -3 Initiative, STR 15+
+#strong[Huge Melee], 4 Slots, 35 SP, d12, STR, 2H, -3 Initiative, STR 15+
 
 #emph[#strong[Ranged weapons] may fire up to 4x their range at disadvantage.  #strong[Guns] have a 1-step larger damage dice, require an action or move to reload, and are not typically available.]
 
-#strong[Small Ranged], ⅓ Slot, 2 GP, d4, DEX, 40’
+#strong[Small Ranged], ⅓ Slot, 4 SP, d4, DEX, 40’
 
-#strong[Ranged], 1 Slot, 25 GP, d6, DEX, 2H, 80’
+#strong[Ranged], 1 Slot, 25 SP, d6, DEX, 2H, 80’
 
-#strong[Large Ranged], 2 Slots, 50 GP, d8, STR/DEX, 2H, 150’
+#strong[Large Ranged], 2 Slots, 50 SP, d8, STR/DEX, 2H, 150’
 
-#strong[Heavy Ranged], 2 Slots, 75 GP, d10, DEX, 2H, 100’, Action to load.
+#strong[Heavy Ranged], 2 Slots, 75 SP, d10, DEX, 2H, 100’, Action to load.
 
 == Armour
 #strong[None], AC 10+DEX
 
-#strong[Light], 1 Slot, 20 GP, AC 12+DEX
+#strong[Light], 1 Slot, 20 SP, AC 12+DEX
 
-#strong[Medium], 3 Slots, 40 GP, AC 14+DEX (Max 16)
+#strong[Medium], 3 Slots, 60 SP, AC 14+DEX (Max 16)
 
-#strong[Heavy], 5 Slots, 100 GP, AC 16, -1 to Initiative, Disadvantage on Stealth
+#strong[Heavy], 5 Slots, 150 SP, AC 16, -1 to Initiative, Disadvantage on Stealth
 
-#strong[Shield], 1 Slot, 15 GP, +1 AC, sunder as a reaction to negate d8 damage.
+#strong[Shield], 1 Slot, 15 SP, +1 AC, sunder as a reaction to negate d8 damage.
 
-#strong[Helm], 1 Slot, 20 GP, sunder as a free action to reduce a critical strike to a normal strike. Sufficiently Fancy Hats may count as helms.
+#strong[Helm], 1 Slot, 20 SP, sunder as a free action to reduce a critical strike to a normal strike. Sufficiently Fancy Hats may count as helms.
 
-#strong[Barding] can be purchased for 125 GP, increasing an animal’s AC by 2.
+#strong[Barding] can be purchased for 125 SP, increasing an animal’s AC by 2.
 
 #pagebreak()
 = SPELLS BY NAME
@@ -1222,8 +1236,6 @@ Referees #emph[may] allow melee weapons to have 1 extra effect based on their ty
 #strong[Detect Emotions]: For \[dice\] hours you can see emotions as colored smoke clinging to folk. Anger is red, disgust is yellow, envy is green, joy is pink, fear is purple, and grief is blue.
 
 #strong[Detect Evil]: For \[sum\] minutes, wicked intentions smell of rot and death.
-
-#strong[Detect Magic]: You can see a faint aura surrounding magical objects or effects within \[dice\]\*10 feet of you for \[sum\] minutes.
 
 #strong[Dispel Magic]: A single magical effect within 60’ created with \[dice\] MD or less is permanently removed.
 
