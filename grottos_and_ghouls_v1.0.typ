@@ -84,32 +84,74 @@
 }
 
 #maketitle[Grottos and Ghouls v1.0]
-#emph[Adapted by CuriousBird from The Common GLoG v1.4, Written by Hilander (https://hilanderrpgs.bearblog.dev/). The GLoG (Goblin Laws of Gaming) is originally by Arnold Kemp (https://goblinpunch.blogspot.com/).]
 
 = INTRODUCTION
 
-Grottos and Ghouls is a table-top roleplaying game (TTRPG). More specifically,
-it is intended to serve as a simple but complete system for adventuring in
-fantasy worlds which offer both dark lows and bright highs for the group to
-experience.
+Grottos and Ghouls is a table-top roleplaying game (TTRPG) about caves (or cave-like structures) and creepy things. More specifically, it is a game where you and your fellow players choose to engage in one o more sessions of make-believe, with the goals of telling a good story and having fun. There is no set win or loss condition, although an engaging story brings the characters consequences for failure and rewards for success. The rules are there to guide you, and to help when an outcome is in doubt. Don't overcomplicate it!
 
-= HOW TO PLAY
+The Grottos and Ghouls system is designed as a simple alternative to much
+larger, more complex TTRPGs which you may (or may not!) have played before. It aims for quick character creation and setup, so that you can focus on the adventure. It's also built with a heroic dark fantasy experience in mind, but you can tailor it to your needs.
+
+#strong[To play Grottos and Ghouls, you need]:
+
+#enum(numbering: "1.", tight: true,
+  [#strong[A group of players] (4-7 is a common number, one of which will be the Referee],
+  [#strong[Dice] in 4, 6, 8, 10, 12, and 20 face counts],
+  [#strong[Character sheets and writing tools]],
+  [(For Players) #strong[A character concept]],
+  [(For Referees) #strong[An adventure and theme]])
 
 == Playing a Character
 
+To play a character, follow the character details on the next page and the class details later in this book to fill out a character sheet (or select a pre-generated one if your Referee provides them). While you do, think of a name for your character and a concept - compare and contrast them with your favourites from friction and real life whenever possible. It may be that you end up playing multiple characters for one reason or another - be prepared!
+
+Your objective in Grottos and Ghouls is to role-play your character the way you think they'd behave. TTRPGs are best when you get a feel for your character and everyone else at the table gets to experience their development with you. The Referee is there to help you in this (they're not an adversary), although they are responsible for ensuring your character follows the same rules as others, which is usually more fun for everybody.
+
 == Playing the Referee
 
-= KEY CONCEPTS
+Playing the Referee means that you are responsible for setting the stage for the adventure, adjucating the rules when things are uncertain, and roleplaying the non-player characters (NPCs) and monsters that the group encounters. It can be challenging and a lot of work, but it's also incredibly rewarding - there are few things more satisfying than watching a group of players react in excitement, horror, or laughter to the scenarios you've created. You aren't the players' adversary, but you are responsible for the game's verisimilitude, which includes making decisions about what their adversaries want and do.
+#linebreak()
+#strong[The most important things you need as a Referee are]:
 
-== Classes and Archetypes
+#enum(numbering: "1.", tight: true,
+  [#strong[Honesty]: don't lie or mislead players about rules or the game itself],
+  [#strong[Consistency]: when you make a ruling about something non-obvious, write it down and keep it that way, or be up-front with the group about why it needs to change],
+  [#strong[Improvisation]: The players will do things you don't expect. Be ready to build off of what they do!])
 
-== Ancestries
+You'll also need to decide on the resources you'll use to set up your adventure and develop things like random magic items, encounters, and maps. There are many great blogs, adventure modules, and entire campaigns available for free and at cost, some of which can be found linked in the next section, but don't hesitate to make your own.
 
-== Skills
+== Credits
+Grottos and Ghouls is a hack of #link("https://docs.google.com/document/d/1Y55NtRZLKhaLUVFMEozeP9yuL-oyX_VT1wGlpC3Xw7E")[#strong[The Common GLOG v1.4]], written by Hilander (https://hilanderrpgs.bearblog.dev/).
+#linebreak()
+#linebreak()
+The GLoG (Goblin Laws of Gaming) are originally by Arnold Kemp (https://goblinpunch.blogspot.com).
+#linebreak()
+#linebreak()
+Some concepts and content are taken from #link("https://coinsandscrolls.blogspot.com/2019/10/osr-glog-based-homebrew-v2-many-rats-on.html")[#strong[Many Rats on Sticks]], by Skerples (https://coinsandscrolls.blogspot.com/).
+#linebreak()
+#linebreak()
 
-== Faiths
+Other TTRPG content which has influenced this document:
 
-== Omens
+#list(tight: true,
+  [Nothic's Eye https://nothicseye.blogspot.com/],
+  [d4 Caltrops https://blog.d4caltrops.com/],
+  [Mork Borg https://morkborg.com/],
+  [Monster Manual Sewn From Pants https://monstermanualsewnfrompants.blogspot.com/])
+
+#linebreak()
+Other sources of inspiration for mechanics and themes:
+#list(tight: true,
+  [Dungeons and Dragons],
+  [The Legend of Zelda],
+  [The Lord of the Rings],
+  [Dark Souls],
+  [The Witcher],
+  [The Broken Earth Trilogy],
+  [Diablo II Resurrected],
+  [The Alien franchise],
+  [The Mothership roleplaying game],
+  [The Last Kingdom])
 
 #pagebreak()
 = CHARACTERS
