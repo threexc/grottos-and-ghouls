@@ -1445,7 +1445,7 @@ Referees #emph[may] allow melee weapons to have 1 extra effect based on their ty
   [#strong[Nebrunian]: Humans from the southwest. Typically sturdy and pale. Value knowledge. #emph[Gain an extra skill of your choice.]],
   [#strong[Havenian]: Humans from the great city of Haveneast. Dark, straight hair. Fast talkers. Value strength. #emph[Once per day, flip over any dice.]],
   [#strong[Islander]: Humans from the isles. Greenish skin, light blue eyes. Said to be favored by the gods. #emph[Pray with Advantage, swim with ease.]],
-  [#strong[Moonkin]: Strange days have found us. Your existence is proof. Look human, but with exaggerated features. #emph[Glow in the dark for an hour per day, as a torch. You can’t turn it off.]],
+  [#strong[Moonkin]: Strange days have found us. Your existence is proof. Look human, but with exaggerated features. #emph[You always know the hour and phase of the moon. Once per day, you may take an extra action on your turn.]],
   [#strong[Durg]: A humanoid made of clay and covered in moss. Hollow voice, faint creaking and clunking while moving. #emph[Natural armour of 12 + DEX. You are very heavy.]])
 
 == Faiths
