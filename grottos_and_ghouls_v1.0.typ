@@ -118,7 +118,7 @@ Playing the Referee means that you are responsible for setting the stage for the
   [#strong[Consistency]: when you make a ruling about something non-obvious, write it down and keep it that way, or be up-front with the group about why it needs to change],
   [#strong[Improvisation]: The players will do things you don't expect. Be ready to build off of what they do!])
 
-You'll also need to decide on the resources you'll use to set up your adventure and develop things like random magic items, encounters, and maps. There are many great blogs, adventure modules, and entire campaigns available for free and at cost, some of which can be found linked in the next section, but don't hesitate to make your own.
+You'll also need to decide on resources you'll use to set up your adventure for things like magic items, encounters, and maps. There are many great blogs, adventure modules, and entire campaigns available for free and at cost (some are linked below), but don't hesitate to make your own!
 
 == Credits
 Grottos and Ghouls is a hack of #link("https://docs.google.com/document/d/1Y55NtRZLKhaLUVFMEozeP9yuL-oyX_VT1wGlpC3Xw7E")[#strong[The Common GLOG v1.4]], written by Hilander (https://hilanderrpgs.bearblog.dev/).
@@ -148,10 +148,14 @@ Other sources of inspiration for mechanics and themes:
   [Dark Souls],
   [The Witcher],
   [The Broken Earth Trilogy],
-  [Diablo II Resurrected],
   [The Alien franchise],
-  [The Mothership roleplaying game],
   [The Last Kingdom])
+
+== License
+
+Grottos and Ghouls © 2026 by CuriousBird (Trevor Gamblin) is licensed under
+CC BY-NC-SA 4.0. To view a copy of this license, visit
+https://creativecommons.org/licenses/by-sa/4.0/
 
 #pagebreak()
 = CHARACTERS
