@@ -6,6 +6,11 @@
 
 #set document(title: "Grottos and Ghouls v1.0", author: "CuriousBird")
 #set page(
+  numbering: "1",
+  footer: context align(center)[
+    CC BY-NC-SA \
+    #counter(page).display()
+  ],
   paper: "us-letter",
   margin: (x: 0.7in, top: 0.8in, bottom: 0.8in),
   columns: 2,
@@ -1542,7 +1547,7 @@ The cult of Scorm, spider-god of knowledge, secrets, and manipulation.
 )
 
 // A write-on line with a tiny label underneath
-#let cs-fld(label, h: 1.3em) = stack(spacing: 1.5pt,
+#let cs-fld(label, h: 2em) = stack(spacing: 1.5pt,
   block(width: 100%, height: h, stroke: (bottom: 0.5pt + cs-ink)),
   text(size: 5.8pt, fill: luma(80), tracking: 0.05em, upper(label)),
 )
@@ -1581,7 +1586,7 @@ The cult of Scorm, spider-god of knowledge, secrets, and manipulation.
       // ---------- IDENTITY ----------
       [
         #grid(columns: (1fr, auto), align: bottom,
-          text(size: 15pt, weight: "bold", fill: accent, tracking: 0.04em)[GROTTOS AND GHOULS],
+          text(size: 14pt, weight: "bold", fill: accent, tracking: 0.04em)[GROTTOS AND GHOULS],
           text(size: 7pt, fill: luma(90), tracking: 0.1em)[CHARACTER SHEET])
         #v(3pt)
         #grid(columns: (2fr, 1.1fr, 1.7fr, 0.5fr), column-gutter: 8pt,
@@ -1638,7 +1643,7 @@ The cult of Scorm, spider-god of knowledge, secrets, and manipulation.
               #v(2pt)
             ]
           ],
-          [#cs-head("Skills  (1 + INT)") #cs-lines(3)],
+          [#cs-head("Skills  (4 + INT)") #cs-lines(3)],
           [#cs-head("Faith: Tenets · Signs · Transgressions") #cs-lines(3)],
           grid(rows: (auto, 1fr), row-gutter: 3pt, cs-head("Features & Archetype"), cs-fill()),
         ),
