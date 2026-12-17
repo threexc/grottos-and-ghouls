@@ -92,7 +92,7 @@
 
 = INTRODUCTION
 
-Grottos and Ghouls is a table-top roleplaying game (TTRPG) about caves (or cave-like structures) and creepy things. More specifically, it is a game where you and your fellow players choose to engage in one o more sessions of make-believe, with the goals of telling a good story and having fun. There is no set win or loss condition, although an engaging story brings the characters consequences for failure and rewards for success. The rules are there to guide you, and to help when an outcome is in doubt. Don't overcomplicate it!
+Grottos and Ghouls is a table-top roleplaying game (TTRPG) about caves (or cave-like structures) and creepy things. More specifically, it is a game where you and your fellow players choose to engage in one or more sessions of make-believe, with the goals of telling a good story and having fun. There is no set win or loss condition, although an engaging story brings the characters consequences for failure and rewards for success. The rules are there to guide you, and to help when an outcome is in doubt. Don't overcomplicate it!
 
 The Grottos and Ghouls system is designed as a simple alternative to much
 larger, more complex TTRPGs which you may (or may not!) have played before. It aims for quick character creation and setup, so that you can focus on the adventure. It's also built with a heroic dark fantasy experience in mind, but you can tailor it to your needs.
