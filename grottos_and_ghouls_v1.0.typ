@@ -1611,7 +1611,7 @@ The cult of Scorm, spider-god of knowledge, secrets, and manipulation.
       grid(columns: (1fr, 2.3in, 1fr), column-gutter: 9pt,
 
         // LEFT
-        grid(rows: (auto, auto, 1fr, auto, 2fr), row-gutter: 5pt,
+        grid(rows: (auto, auto, 2fr, 1fr, auto), row-gutter: 5pt,
           [
             #cs-head("Identity")
             #stack(spacing: 3.5pt,
@@ -1626,6 +1626,7 @@ The cult of Scorm, spider-god of knowledge, secrets, and manipulation.
               #v(2pt)
             ]
           ],
+          grid(rows: (auto, 1fr), row-gutter: 3pt, cs-head("Features"), cs-fill()),
           [#cs-head("Skills  (4 + INT)") #cs-cols()
           ],
           [
@@ -1634,8 +1635,7 @@ The cult of Scorm, spider-god of knowledge, secrets, and manipulation.
               cs-fld("Tenets"),
               cs-fld("Signs"),
               cs-fld("Transgressions"))
-          ],
-          grid(rows: (auto, 1fr), row-gutter: 3pt, cs-head("Features"), cs-fill())
+          ]
         ),
         // MIDDLE
         grid(rows: (auto, auto, auto, auto, 1fr), row-gutter: 5pt,
