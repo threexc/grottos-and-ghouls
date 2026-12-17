@@ -1543,7 +1543,7 @@ The cult of Scorm, spider-god of knowledge, secrets, and manipulation.
 #let cs-head(t) = block(
   width: 100%, fill: cs-tint, stroke: (bottom: 0.8pt + accent),
   inset: (x: 4pt, y: 2.2pt), below: 3pt,
-  text(size: 7.5pt, weight: "bold", tracking: 0.08em, fill: accent.darken(35%), upper(t)),
+  align(center, text(size: 9pt, weight: "bold", tracking: 0.08em, fill: accent.darken(35%), upper(t))),
 )
 
 // A write-on line with a tiny label underneath
@@ -1558,12 +1558,28 @@ The cult of Scorm, spider-god of knowledge, secrets, and manipulation.
 // Fills whatever height is left with ruled lines
 #let cs-fill(h: 0.5cm) = layout(size => cs-lines(calc.max(1, calc.floor(size.height / h)), h: h))
 
+// Unnumbered ruled lines that fill the remaining height, split into equal columns
+#let cs-cols(cols: 2, h: 0.5cm, gutter: 9pt) = layout(size => {
+  let n = calc.max(1, calc.floor(size.height / h))
+  grid(columns: (1fr,) * cols, column-gutter: gutter,
+    ..range(cols).map(_ => stack(..range(n).map(_ => block(width: 100%, height: h, stroke: (bottom: 0.35pt + luma(170)))))))
+})
+
+// Numbered spell rows that fill the remaining height
+#let cs-spells(h: 0.5cm) = layout(size => {
+  let n = calc.max(1, calc.floor(size.height / h))
+  stack(..range(1, n + 1).map(i => grid(columns: (0.5cm, 1fr, 1.2cm), column-gutter: 3pt, align: bottom,
+    align(left, text(size: 6pt, fill: luma(130))[#i]),
+    block(width: 100%, height: h, stroke: (bottom: 0.35pt + luma(170))),
+    block(width: 100%, height: h, stroke: (bottom: 0.35pt + luma(170))))))
+})
+
 #let cs-box = box(width: 7pt, height: 7pt, stroke: 0.6pt + luma(90), radius: 1pt, baseline: 1pt)
 
 #let cs-stat(label, sub: none, h: 1.05cm) = block(
   width: 100%, height: h, stroke: 0.7pt + accent, radius: 2pt, inset: 2.5pt,
 )[
-  #text(size: 5.8pt, weight: "bold", fill: accent.darken(30%), tracking: 0.05em, upper(label))
+  #text(size: 7pt, weight: "bold", fill: accent.darken(30%), tracking: 0.05em, upper(label))
   #if sub != none { place(bottom + right, text(size: 5pt, fill: luma(100), sub)) }
 ]
 
@@ -1581,26 +1597,48 @@ The cult of Scorm, spider-god of knowledge, secrets, and manipulation.
 
   #block(width: 100%, height: 100%)[
     #grid(
-      rows: (auto, 6.45in, auto, 1fr), row-gutter: 6pt,
+      rows: (auto, 1fr), row-gutter: 6pt,
 
-      // ---------- IDENTITY ----------
+      // ---------- HEADER ----------
       [
         #grid(columns: (1fr, auto), align: bottom,
           text(size: 14pt, weight: "bold", fill: accent, tracking: 0.04em)[GROTTOS AND GHOULS],
-          text(size: 7pt, fill: luma(90), tracking: 0.1em)[CHARACTER SHEET])
+          text(size: 14pt, weight: "bold", fill: accent, tracking: 0.04em)[CHARACTER SHEET])
         #v(3pt)
-        #grid(columns: (2fr, 1.1fr, 1.7fr, 0.5fr), column-gutter: 8pt,
-          cs-fld("Name"), cs-fld("Ancestry"), cs-fld("Class & Archetype"), cs-fld("Level"))
-        #v(3pt)
-        #grid(columns: (1.4fr, 0.6fr, 1.3fr, 0.9fr, 0.9fr), column-gutter: 8pt,
-          cs-fld("Faith"), cs-fld("Favor"), cs-fld("Faction"), cs-fld("XP"), cs-fld("Next Level (1000 × Lvl)"))
       ],
 
       // ---------- MAIN: 3 COLUMNS ----------
-      grid(columns: (2.1in, 1fr, 2.3in), column-gutter: 9pt,
+      grid(columns: (1fr, 2.3in, 1fr), column-gutter: 9pt,
 
         // LEFT
-        grid(rows: (auto, auto, auto, 1fr), row-gutter: 5pt,
+        grid(rows: (auto, auto, 1fr, auto, 2fr), row-gutter: 5pt,
+          [
+            #cs-head("Identity")
+            #stack(spacing: 3.5pt,
+              cs-fld("Name"), cs-fld("Ancestry"), cs-fld("Class & Archetype"), cs-fld("Level"), cs-fld("Faith"), cs-fld("Favour"), cs-fld("Faction"), cs-fld("XP"), cs-fld("Next Level (1000 x Lvl)"))
+            #v(3pt)
+          ],
+          [
+            #cs-head("Class Templates")
+            #for l in ("A", "B", "C", "D") [
+              #grid(columns: (auto, auto, 1fr), column-gutter: 3pt, align: top,
+                cs-box, text(weight: "bold", size: 8pt)[#l], cs-lines(2, h: 0.46cm))
+              #v(2pt)
+            ]
+          ],
+          [#cs-head("Skills  (4 + INT)") #cs-cols()
+          ],
+          [
+            #cs-head("Faith")
+            #stack(spacing: 3.5pt,
+              cs-fld("Tenets"),
+              cs-fld("Signs"),
+              cs-fld("Transgressions"))
+          ],
+          grid(rows: (auto, 1fr), row-gutter: 3pt, cs-head("Features"), cs-fill())
+        ),
+        // MIDDLE
+        grid(rows: (auto, auto, auto, auto, 1fr), row-gutter: 5pt,
           [
             #cs-head("Abilities")
             #grid(columns: (1fr, 1.3cm, 1.1cm), column-gutter: 4pt,
@@ -1613,10 +1651,9 @@ The cult of Scorm, spider-god of knowledge, secrets, and manipulation.
           [
             #cs-head("Vitals")
             #grid(columns: (1fr, 1fr), column-gutter: 4pt, row-gutter: 4pt,
-              cs-stat("HP now"), cs-stat("HP max", sub: "6 + CON"),
-              cs-stat("AC", sub: "see Armour"), cs-stat("Save", sub: "d20 + LVL vs 16"),
+              cs-stat("HP (Current/Max)", sub: "6 + CON"), cs-stat("AC", sub: "see Armour"),
               cs-stat("Initiative", sub: "d6 + WIS"), cs-stat("Move", sub: "30’"),
-              cs-stat("Luck / Resource"), cs-stat("Magic Dice", sub: "MD"))
+              cs-stat("Luck / Resource"), cs-stat("Save", sub: "d20 + LVL vs 16"))
           ],
           [
             #cs-head("Fatigue  (each fills 1 slot)")
@@ -1624,32 +1661,43 @@ The cult of Scorm, spider-god of knowledge, secrets, and manipulation.
               ..range(1, 14).map(i => box(width: 100%, height: 0.5cm, stroke: 0.6pt + luma(90), radius: 1pt,
                 align(center + horizon, text(size: 5.5pt, fill: luma(130))[#i]))))
           ],
-          grid(rows: (auto, auto, 1fr), row-gutter: 3pt,
+          grid(rows: (auto, auto, auto, auto), row-gutter: 3pt,
             cs-head("Fatal Wounds & Injuries"),
             grid(columns: (1fr, 1fr, 1fr), column-gutter: 4pt,
               ..range(3).map(_ => align(center, stack(spacing: 1pt,
                 ellipse(width: 0.6cm, height: 0.6cm, stroke: 0.7pt + luma(90)),
                 text(size: 5.5pt, fill: luma(90))[FATAL WOUND])))),
-            cs-fill()),
-        ),
-
-        // MIDDLE
-        grid(rows: (auto, auto, auto, 1fr), row-gutter: 5pt,
-          [
-            #cs-head("Class Templates")
-            #for l in ("A", "B", "C", "D") [
-              #grid(columns: (auto, auto, 1fr), column-gutter: 3pt, align: top,
-                cs-box, text(weight: "bold", size: 8pt)[#l], cs-lines(2, h: 0.46cm))
+            cs-fld("Injury"),
+            cs-fld("Injury")),
+          // ---------- MAGIC ----------
+          grid(rows: (auto, auto, 1fr, 9fr), row-gutter: 4pt,
+            cs-head("Magic"),
+            [
+              #stack(spacing: 3.5pt,
+                grid(columns: (1fr,) * 4, column-gutter: 4pt,
+                  ..range(4).map(_ => align(center, stack(spacing: 3pt,
+                    box(width: 0.85cm, height: 0.85cm, stroke: 0.9pt + accent, radius: 3pt,
+                      align(center + horizon, text(size: 8pt, fill: luma(150))[d6])),
+                    text(size: 5.5pt, fill: luma(90))[MD])))),
+                grid(columns: (1fr,) * 4, column-gutter: 4pt,
+                  ..range(4).map(_ => align(center, stack(spacing: 3pt,
+                    box(width: 0.85cm, height: 0.85cm, stroke: 0.9pt + accent, radius: 3pt,
+                      align(center + horizon, text(size: 8pt, fill: luma(150))[d6])),
+                    text(size: 5.5pt, fill: luma(90))[MD]))))
+              )
+              #v(4pt)
+              #cs-fld("Spell Focus")
               #v(2pt)
-            ]
-          ],
-          [#cs-head("Skills  (4 + INT)") #cs-lines(3)],
-          [#cs-head("Faith: Tenets · Signs · Transgressions") #cs-lines(3)],
-          grid(rows: (auto, 1fr), row-gutter: 3pt, cs-head("Features & Archetype"), cs-fill()),
+              #cs-fld("School")
+              #v(2pt)
+              #cs-fld("Cantrip")
+            ],
+            cs-head("Spells"),
+            cs-spells(h: 0.5cm)),
         ),
 
         // RIGHT
-        grid(rows: (auto, auto, 1fr), row-gutter: 5pt,
+        grid(rows: (auto, auto, 1fr, 2fr), row-gutter: 5pt,
           [
             #cs-head("Bag  (10 + STR slots)")
             #grid(columns: (0.5cm, 1fr, 1.2cm), column-gutter: 3pt,
@@ -1673,40 +1721,9 @@ The cult of Scorm, spider-god of knowledge, secrets, and manipulation.
             #grid(columns: (1fr, 1fr), column-gutter: 6pt, cs-stat("GP", h: 0.8cm), cs-stat("SP", h: 0.8cm))
           ],
           grid(rows: (auto, 1fr), row-gutter: 3pt, cs-head("Hirelings & Animals"), cs-fill()),
+          grid(rows: (auto, 1fr), row-gutter: 3pt, cs-head("Notes & Contacts"), cs-fill()),
         ),
       ),
-
-      // ---------- MAGIC ----------
-      [
-        #cs-head("Magic")
-        #grid(columns: (2.1in, 1fr), column-gutter: 9pt,
-          [
-            #grid(columns: (1fr,) * 4, column-gutter: 4pt,
-              ..range(4).map(_ => align(center, stack(spacing: 1pt,
-                box(width: 0.85cm, height: 0.85cm, stroke: 0.9pt + accent, radius: 3pt,
-                  align(center + horizon, text(size: 8pt, fill: luma(150))[d6])),
-                text(size: 5.5pt, fill: luma(90))[MD]))))
-            #v(4pt)
-            #cs-fld("Spell Focus")
-            #v(2pt)
-            #cs-fld("School")
-            #v(2pt)
-            #cs-fld("Cantrip")
-          ],
-          [
-            #grid(columns: (1fr, 1fr), column-gutter: 9pt,
-              ..range(2).map(c => stack(..range(6).map(r => grid(
-                columns: (0.5cm, 1fr), align: bottom,
-                align(right, text(size: 6.5pt, fill: luma(130))[#(c * 6 + r + 1).]),
-                block(width: 100%, height: 0.52cm, stroke: (bottom: 0.35pt + luma(170))))))))
-          ],
-        )
-      ],
-
-      // ---------- NOTES (fills the rest of the page) ----------
-      grid(columns: (1fr, 1fr), column-gutter: 9pt, rows: (1fr,),
-        grid(rows: (auto, 1fr), row-gutter: 3pt, cs-head("Notes & Contacts"), cs-fill()),
-        grid(rows: (auto, 1fr), row-gutter: 3pt, cs-head("Quests, Leads & Session Log"), cs-fill())),
     )
   ]
 ]
