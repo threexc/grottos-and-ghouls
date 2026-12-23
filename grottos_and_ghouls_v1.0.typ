@@ -1,10 +1,10 @@
-// Grottos and Ghouls v1.0 — Typst conversion
+// Grottos and Ghouls v1.1 — Typst conversion
 // Adapted by CuriousBird from The Common GLoG v1.4, written by Hilander
 
 #let accent = rgb("357a0c")
 #let paper = rgb("#f3efe6")
 
-#set document(title: "Grottos and Ghouls v1.0", author: "CuriousBird")
+#set document(title: "Grottos and Ghouls v1.1", author: "CuriousBird")
 #set page(
   numbering: "1",
   footer: context align(center)[
@@ -17,7 +17,7 @@
   header: context {
     if counter(page).get().first() > 1 [
       #set text(size: 9pt, fill: luma(110))
-      #emph[Grottos and Ghouls v1.0] #h(1fr) #counter(page).display()
+      #emph[Grottos and Ghouls v1.1] #h(1fr) #counter(page).display()
       #v(-0.5em)
       #line(length: 100%, stroke: 0.4pt + luma(180))
     ]
@@ -76,6 +76,7 @@
     set par(justify: false)
     set text(hyphenate: false)
     set text(size: size) if size != none
+    show table.cell.where(y: 0): strong
     table(
       columns: cols,
       align: (x, y) => aligns.at(x),
@@ -88,7 +89,23 @@
   block(breakable: children.pos().len() > 60, above: 0.8em, below: 0.9em, if tight { align(center, t) } else { t })
 }
 
-#maketitle[Grottos and Ghouls v1.0]
+#let school(name, cantrip, effect, spells) = [
+  === #name
+  #strong(cantrip): #effect
+ 
+  #enum(tight: true, ..spells.split(", "))
+]
+
+#let injury(name, passed, ..outcomes) = [
+  #strong[#name:] Save. If failed, roll on the table below. If passed, #passed
+  #enum(..outcomes)
+]
+
+#let d6-table(title, ..results) = gtable((auto, 1fr,), (left, left,),
+  table.header([d6], title),
+  ..results.pos().enumerate(start: 1).map(((i, r)) => ([#i], r)).flatten())
+
+#maketitle[Grottos and Ghouls v1.1]
 
 = INTRODUCTION
 
@@ -100,7 +117,7 @@ larger, more complex TTRPGs which you may (or may not!) have played before. It a
 #strong[To play Grottos and Ghouls, you need]:
 
 #enum(numbering: "1.", tight: true,
-  [#strong[A group of players] (4-7 is a common number, one of which will be the Referee],
+  [#strong[A group of players] (4-7 is a common number), one of which will be the Referee],
   [#strong[Dice] in 4, 6, 8, 10, 12, and 20 face counts],
   [#strong[Character sheets and writing tools]],
   [(For Players) #strong[A character concept]],
@@ -108,13 +125,13 @@ larger, more complex TTRPGs which you may (or may not!) have played before. It a
 
 == Playing a Character
 
-To play a character, follow the character details on the next page and the class details later in this book to fill out a character sheet (or select a pre-generated one if your Referee provides them). While you do, think of a name for your character and a concept - compare and contrast them with your favourites from friction and real life whenever possible. It may be that you end up playing multiple characters for one reason or another - be prepared!
+To play a character, follow the character details on the next page and the class details later in this book to fill out a character sheet (or select a pre-generated one if your Referee provides them). While you do, think of a name for your character and a concept - compare and contrast them with your favourites from fiction and real life whenever possible. It may be that you end up playing multiple characters for one reason or another - be prepared!
 
 Your objective in Grottos and Ghouls is to role-play your character the way you think they'd behave. TTRPGs are best when you get a feel for your character and everyone else at the table gets to experience their development with you. The Referee is there to help you in this (they're not an adversary), although they are responsible for ensuring your character follows the same rules as others, which is usually more fun for everybody.
 
 == Playing the Referee
 
-Playing the Referee means that you are responsible for setting the stage for the adventure, adjucating the rules when things are uncertain, and roleplaying the non-player characters (NPCs) and monsters that the group encounters. It can be challenging and a lot of work, but it's also incredibly rewarding - there are few things more satisfying than watching a group of players react in excitement, horror, or laughter to the scenarios you've created. You aren't the players' adversary, but you are responsible for the game's verisimilitude, which includes making decisions about what their adversaries want and do.
+Playing the Referee means that you are responsible for setting the stage for the adventure, adjudicating the rules when things are uncertain, and roleplaying the non-player characters (NPCs) and monsters that the group encounters. It can be challenging and a lot of work, but it's also incredibly rewarding - there are few things more satisfying than watching a group of players react in excitement, horror, or laughter to the scenarios you've created. You aren't the players' adversary, but you are responsible for the game's verisimilitude, which includes making decisions about what their adversaries want and do.
 #linebreak()
 #strong[The most important things you need as a Referee are]:
 
@@ -160,7 +177,7 @@ Other sources of inspiration for mechanics and themes:
 
 Grottos and Ghouls © 2026 by CuriousBird (Trevor Gamblin) is licensed under
 CC BY-NC-SA 4.0. To view a copy of this license, visit
-https://creativecommons.org/licenses/by-sa/4.0/
+https://creativecommons.org/licenses/by-nc-sa/4.0
 
 #pagebreak()
 = CHARACTERS
@@ -175,7 +192,7 @@ You may swap 2 scores if you like.
 Each ability score has a modifier which affects certain rolls and stats.
 
 #gtable((auto, auto,), (left, right,),
-  table.header([#strong[Score]],
+  table.header([Score],
   [#strong[Modifier]]),
   [3-5],
   [-2],
@@ -344,7 +361,7 @@ of rolling. If you do, choose one:
 
 #enum(numbering: "1.", tight: true,
   [The enemy's next attack only deals minimum damage],
-  [If appropriate, you can apply an Injury from the Death and Dismemberment (page #pg(<death_and_dismemberment>)) section to them])
+  [If appropriate, you can apply an Injury from the Death and Dismemberment (page #pg(<death-and-dismemberment>)) section to them])
 
 
 #pagebreak()
@@ -536,155 +553,45 @@ effect would make recovery more difficult or impossible.
 
 == Schools of Magic <schools>
 
-=== Arcana
-#strong[Minor Trick]: You may perform small feats of magic: mend a minor break, clean or soil an object, warm or chill a drink, light a candle, or slowly move an object of ½ slot or less within 30’. Effects are minor and last up to an hour.
-
-#enum(tight: true,
-  [Deflection],
-  [Dispel Magic],
-  [Enchant Tool],
-  [Enlarge or Reduce],
-  [Fireball],
-  [Flesh to Stone],
-  [Floating Disc],
-  [Knock or Lock],
-  [Magic Missile],
-  [Sending])
-
-=== Biomancy
-#strong[Root]: A creature within 30’ must save or be grappled by roots emerging from the ground. Also, plants won’t harm you.
-
-#enum(tight: true,
-  [Awaken],
-  [Cloud Call],
-  [Enfeeble or Enhance],
-  [Polymorph],
-  [Speak with Animals],
-  [Speak with Plants],
-  [Summon Swarm],
-  [Thorns],
-  [Unstable Evolution],
-  [Web])
-
-=== Enchantment
-#strong[Whisper]: You may whisper messages that can be heard only by a creature of your choice within 120’.
-
-#enum(tight: true,
-  [Berzerk],
-  [Bewitch],
-  [Cage Memory],
-  [Calm Emotions],
-  [Faerie Fire],
-  [Fog],
-  [Illusion],
-  [Invisibility],
-  [Mask],
-  [Mirror Image])
-
-=== Divination
-#strong[Glow]: An object you touch glows brightly, emitting 15’ of light for 10 minutes, or until you dismiss it.
-
-#enum(tight: true,
-  [Clairvoyance],
-  [Detect Evil],
-  [Detect Emotions],
-  [Dreamwalk],
-  [Find Familiar],
-  [Find the Path],
-  [Premonitions],
-  [Read Language],
-  [Scry],
-  [Third Eye])
-
-=== Mysticism
-#strong[Mercy]: You touch a creature with at least one Fatal Wound and remove its oldest Fatal Wound. A creature can benefit from this only once between rests.
-
-#enum(tight: true,
-  [Ceremony],
-  [Commune],
-  [Heal or Harm],
-  [Protection from Evil],
-  [Quest],
-  [Raise Dead],
-  [Remove or Inflict Fear],
-  [Resistance],
-  [Shield],
-  [Silence])
-
-=== Necromancy
-#strong[Ghostly Hand]: As an action, command an invisible hand that can move up to 30’ within 60’ of you. It has 1 slot.
-
-#enum(tight: true,
-  [Cure or Cause Disease],
-  [Create Skeleton],
-  [False Life],
-  [Inflict Wounds],
-  [Phantom Limb],
-  [Siphon],
-  [Speak with Dead],
-  [Weakness],
-  [Wither],
-  [Word of Death])
-
-=== Pyromancy
-#strong[Combustion]: You may summon and extinguish small flames. They can be launched for d6 Damage up to 60’, using INT for Hit and Damage rolls.
-
-#enum(tight: true,
-  [Burning Hands],
-  [Cure or Cause Disease],
-  [Fireball],
-  [Fog],
-  [Grease],
-  [Ignite],
-  [Light & Shadow],
-  [Purify Food & Drink],
-  [Wall of Fire],
-  [Wither])
-
-=== Storms
-#strong[Breeze]: You may call a steady wind within 60’. It can snuff candles, fill a sail, scatter smoke or scent, or carry your voice or a sound up to 120’ in a direction you choose.
-
-#enum(tight: true,
-  [Cloud Call],
-  [Feather Fall],
-  [Fog],
-  [Gale],
-  [Premonitions],
-  [Sending],
-  [Shift],
-  [Stormbolt],
-  [Thunderclap],
-  [Windwalk])
-
-=== Summoning
-#strong[Beckon]: You call a faint, willing spirit that serves you for 10 minutes. It has 1 HP and 10 AC, moves 30’, and can carry up to 1 slot or perform one simple task at a time, such as holding a torch or opening a door. It cannot attack. You may only have one at a time.
-
-#enum(tight: true,
-  [Arcane Armament],
-  [Awaken],
-  [Banish],
-  [Bind Creature],
-  [Circle of Protection],
-  [Create Skeleton],
-  [Find Familiar],
-  [Floating Disc],
-  [Summon],
-  [Summon Swarm])
-
-=== Umbra
-#strong[Confusion]: Bleak voices fill the mind of a creature within 60’. It takes d4 damage and must save or take disadvantage on its next test.
-
-#enum(tight: true,
-  [Conceal or Reveal],
-  [Feather Fall],
-  [Invisibility],
-  [Light & Shadow],
-  [Mage Armor],
-  [Remove or Inflict Fear],
-  [Shadow Step],
-  [Shift],
-  [Silence],
-  [Windwalk])
+#school("Arcana", "Minor Trick",
+  [You may perform small feats of magic: mend a minor break, clean or soil an object, warm or chill a drink, light a candle, or slowly move an object of ½ slot or less within 30’. Effects are minor and last up to an hour.],
+  "Deflection, Dispel Magic, Enchant Tool, Enlarge or Reduce, Fireball, Flesh to Stone, Floating Disc, Knock or Lock, Magic Missile, Sending")
+ 
+#school("Biomancy", "Root",
+  [A creature within 30’ must save or be grappled by roots emerging from the ground. Also, plants won’t harm you.],
+  "Awaken, Cloud Call, Enfeeble or Enhance, Polymorph, Speak with Animals, Speak with Plants, Summon Swarm, Thorns, Unstable Evolution, Web")
+ 
+#school("Enchantment", "Whisper",
+  [You may whisper messages that can be heard only by a creature of your choice within 120’.],
+  "Berzerk, Bewitch, Cage Memory, Calm Emotions, Faerie Fire, Fog, Illusion, Invisibility, Mask, Mirror Image")
+ 
+#school("Divination", "Glow",
+  [An object you touch glows brightly, emitting 15’ of light for 10 minutes, or until you dismiss it.],
+  "Clairvoyance, Detect Evil, Detect Emotions, Dreamwalk, Find Familiar, Find the Path, Premonitions, Read Language, Scry, Third Eye")
+ 
+#school("Mysticism", "Mercy",
+  [You touch a creature with at least one Fatal Wound and remove its oldest Fatal Wound. A creature can benefit from this only once between rests.],
+  "Ceremony, Commune, Heal or Harm, Protection from Evil, Quest, Raise Dead, Remove or Inflict Fear, Resistance, Shield, Silence")
+ 
+#school("Necromancy", "Ghostly Hand",
+  [As an action, command an invisible hand that can move up to 30’ within 60’ of you. It has 1 slot.],
+  "Cure or Cause Disease, Create Skeleton, False Life, Inflict Wounds, Phantom Limb, Siphon, Speak with Dead, Weakness, Wither, Word of Death")
+ 
+#school("Pyromancy", "Combustion",
+  [You may summon and extinguish small flames. They can be launched for d6 Damage up to 60’, using INT for Hit and Damage rolls.],
+  "Burning Hands, Cure or Cause Disease, Fireball, Fog, Grease, Ignite, Light & Shadow, Purify Food & Drink, Wall of Fire, Wither")
+ 
+#school("Storms", "Breeze",
+  [You may call a steady wind within 60’. It can snuff candles, fill a sail, scatter smoke or scent, or carry your voice or a sound up to 120’ in a direction you choose.],
+  "Cloud Call, Feather Fall, Fog, Gale, Premonitions, Sending, Shift, Stormbolt, Thunderclap, Windwalk")
+ 
+#school("Summoning", "Beckon",
+  [You call a faint, willing spirit that serves you for 10 minutes. It has 1 HP and 10 AC, moves 30’, and can carry up to 1 slot or perform one simple task at a time, such as holding a torch or opening a door. It cannot attack. You may only have one at a time.],
+  "Arcane Armament, Awaken, Banish, Bind Creature, Circle of Protection, Create Skeleton, Find Familiar, Floating Disc, Summon, Summon Swarm")
+ 
+#school("Umbra", "Confusion",
+  [Bleak voices fill the mind of a creature within 60’. It takes d4 damage and must save or take disadvantage on its next test.],
+  "Conceal or Reveal, Feather Fall, Invisibility, Light & Shadow, Mage Armour, Remove or Inflict Fear, Shadow Step, Shift, Silence, Windwalk")
 
 #pagebreak()
 = ADVENTURING
@@ -712,7 +619,7 @@ The Referee may roll to determine the encounter’s reaction to the party,
 modified by the lead party member’s CHA.
 
 #gtable((auto, 1fr,), (left, left,),
-  table.header([#strong[2d6]],
+  table.header([2d6],
   [#strong[Encounter Reaction]]),
   [2],
   [Immediate Attack, Ambush],
@@ -739,7 +646,7 @@ example, “Horsemanship” makes rolls to calm a horse unnecessary, and grants
 advantage on rolls to tame other mounts.
 
 #gtable((auto, auto,), (left, right,),
-  table.header([#strong[Challenge]],
+  table.header([Challenge],
   [#strong[Difficulty]]),
   [Difficult],
   [10],
@@ -782,9 +689,9 @@ or succeed a maneuver in addition to their damage.
 While #strong[dual-wielding], you may roll both weapons’ damage and keep the
 highest.
 
-#strong[If HP would be reduced below 0], the character must roll on the
-#link("https://drive.google.com/file/d/0BxVHEMMjLlZ4V2NabjJvOEZzWDg/edit?resourcekey=0-QxMpZMvdDKNX77CopP_jlg")[#strong[Death
-  & Dismemberment]] table. Monsters and hirelings simply die.
+#strong[If HP would be reduced below 0], the character must roll on the Death
+and Dismemberment table (page #pg(<death-and-dismemberment>)). Monsters and
+hirelings simply die.
 
 #strong[MANEUVER]: Improvisational actions in combat are called
 #emph[maneuvers], and can be any non-damaging action. Maneuvers may require a
@@ -837,7 +744,7 @@ A full night's sleep normally restores HP to full and removes 1 + CON Fatigue (m
 
 #strong[Ability Score Damage] can only be removed with the aid of a healer.
 
-== Death and Dismemberment <death_and_dismemberment>
+== Death and Dismemberment <death-and-dismemberment>
 
 #text(style: "italic")["Let those who gave body and mind rest what remains." \ -- Ver'kem memorial inscription]
 
@@ -857,14 +764,14 @@ In the table below, #strong[X] is the roll result:
 
 #gtable((auto, 1fr, 1fr, 1fr,), (center, center, center, center,), size: 9.5pt,
   table.header(
-  [#strong[RESULT]], [#strong[1-2 \ LIMB]], [#strong[3-4 \ TORSO]], [#strong[5-6 \ HEAD]]),
+  [RESULT], [1-2 \ LIMB], [3-4 \ TORSO], [5-6 \ HEAD]),
   [1+], [Disabled X~Days], [Cracked Ribs X~Days], [Concussed X~Days],
   [11+], [1 Fatal Wound, Mangled], [1 Fatal Wound, Crushed], [1 Fatal Wound, Skullcracked],
   [16+], table.cell(colspan: 3)[X-15 Fatal Wounds])
 
 #gtable((auto, 1fr, 1fr, 1fr, 1fr,), (center, center, center, center, center,), size: 9.5pt,
   table.header(
-  [#strong[RESULT]], [#strong[FIRE/ \ COLD]], [#strong[LIGHTNING]], [#strong[TOXINS]], [#strong[MAGIC]]),
+  [RESULT], [FIRE/ \ COLD], [LIGHTNING], [TOXINS], [MAGIC]),
   [1+], [Scorched X~Days], [Burned X~Days], [Sickened X~Days], [Warped X~Days],
   [11+], [1 Fatal Wound, Burned], [1 Fatal Wound, Fried], [1 Fatal Wound, Wracked], [1 Fatal Wound, Marked],
   [16+], table.cell(colspan: 4)[X-15 Fatal Wounds])
@@ -885,29 +792,21 @@ have a useful skill).
 
 #strong[Blind:] Cannot see. Always hit by area-of-effect attacks.
 
-#strong[Burned:] Save. If failed, roll on the table below. If passed, lose 1d6
-digits and reduce future damage of the appropriate type (acid, fire, ice, etc.)
-by 2.
-1. Lose 2d6 digits.
-2. Lose all but 1 digit.
-3. Lose both hands.
-4. Lose both feet.
-5. Lose both hands, both feet, and nose. -2 Charisma.
-6. Lose both hands, both feet, nose, and both eyes. Blind. -2 Charisma.
+#injury("Burned")[lose 1d6 digits and reduce future damage of the appropriate
+  type (acid, fire, ice, etc.) by 2.][Lose 2d6 digits.][Lose all but 1
+  digit.][Lose both hands.][Lose both feet.][Lose both hands, both feet, and
+  nose. -2 Charisma.][Lose both hands, both feet, nose, and both eyes. Blind.
+  -2 Charisma.]
 
 #strong[Cracked Ribs:] The PC’s maximum HP is reduced by 4 (to a minimum of 1).
 
-#strong[Crushed:] Save. If failed, roll on the table below. If passed, gain an
-Interesting Scar.
-1. Permanently lose 1 Strength.
-2. Permanently lose 1 Dexterity.
-3. Permanently lose 1 Constitution.
-4. Crushed Throat. Cannot speak louder than a whisper.
-5. Crushed Guts. Constitution is 4 for the purposes of holding your breath.
-   Cannot swim or dive.
-6. Broken Spine. Paralyzed from the neck down. Save to recover after 1d6 days.
-If failed, Save again after 1d6 weeks. If both Saves are failed, the PC is
-permanently paralyzed.
+#injury("Crushed")[gain an Interesting Scar.][Permanently lose 1
+  Strength.][Permanently lose 1 Dexterity.][Permanently lose 1
+  Constitution.][Crushed Throat. Cannot speak louder than a whisper.][Crushed
+  Guts. Constitution is 4 for the purposes of holding your breath. Cannot swim
+  or dive.][Broken Spine. Paralyzed from the neck down. Save to recover after
+  1d6 days. If failed, Save again after 1d6 weeks. If both Saves are failed,
+the PC is permanently paralyzed.]
 
 #strong[Concussed:] The PC’s Wisdom becomes 4 for Initiative.
 
@@ -918,13 +817,12 @@ hold anything; held items are dropped. A Disabled leg cannot support the PC’s
 weight. A PC with two working arms but no working legs can move at 1/20th their
 normal Movement.
 
-#strong[Fried:] Save. If failed, roll on the table below. If passed, reduce all future lightning damage by 2 and gain an Interesting Scar.
-1. Deaf.
-2. Left eye lost. -1 to range attacks. If both eyes lost, Blind.
-3. Right eye lost. -1 to range attacks. If both eyes lost, Blind.
-4. All items carried lost. Permanently lose 1 from a random stat.
-5. Palsied. Permanent -2 to Attack and AC.
-6. Lose one hand, one foot, and both eyes. Blind. -2 Charisma.
+#injury("Fried")[reduce all future lightning damage by 2 and gain an
+  Interesting Scar.][Deaf.][Left eye lost. -1 to range attacks. If both eyes
+  lost, Blind.][Right eye lost. -1 to range attacks. If both eyes lost,
+  Blind.][All items carried lost. Permanently lose 1 from a random
+  stat.][Palsied. Permanent -2 to Attack and AC.][Lose one hand, one foot, and
+  both eyes. Blind. -2 Charisma.]
 
 #strong[Mangled:] Save. If failed, lose the limb. If passed, Save again. If
 failed, lose 1 digit. If passed, gain an Interesting Scar.
@@ -936,36 +834,28 @@ damage by 2. They also gain an Interesting Scar (known as a curse-mark).
 
 #strong[Scorched:] Cannot wear armour. Difficulty gripping or climbing.
 
-#strong[Sickened:] Save. If failed, roll on the table below. If passed, no effect.
-1. Temporarily lose 1 from a random stat.
-2. Temporarily lose 1 from all stats.
-3. Temporarily unable to use a random limb and one eye. -1 to range attacks. If
-   both eyes disabled, Blind.
-4. Temporarily lose 2 from Strength and Constitution.
-5. Temporarily Enfeebled. Take double damage from ingested poisons or rotten food.
-6. Severe digestive illness. Healing (including rations) half effectiveness.
+#injury("Sickened")[no effect.][Temporarily lose 1 from a random
+  stat.][Temporarily lose 1 from all stats.][Temporarily unable to use a random
+  limb and one eye. -1 to range attacks. If both eyes disabled,
+  Blind.][Temporarily lose 2 from Strength and Constitution.][Temporarily
+  Enfeebled. Take double damage from ingested poisons or rotten food.][Severe
+  digestive illness. Healing (including rations) half effectiveness.]
 
-#strong[Skullcracked:] Save. If failed, roll on the table below. If passed, gain an
-Interesting Scar.
-1. Permanently lose 1 Intelligence.
-2. Permanently lose 1 Wisdom.
-3. Permanently lose 1 Charisma.
-4. Left eye lost. -1 to range attacks. If both eyes lost, Blind.
-5. Right eye lost. -1 to range attacks. If both eyes lost, Blind.
-6. Coma. Unconscious. Save to recover after 1d6 days. If failed, Save again after
-1d6 weeks. If both Saves are failed, the PC is permanently unconscious.
+#injury("Skullcracked")[gain an Interesting Scar.][Permanently lose 1
+  Intelligence.][Permanently lose 1 Wisdom.][Permanently lose 1 Charisma.][Left
+  eye lost. -1 to range attacks. If both eyes lost, Blind.][Right eye lost. -1
+  to range attacks. If both eyes lost, Blind.][Coma. Unconscious. Save to
+  recover after 1d6 days. If failed, Save again after 1d6 weeks. If both Saves
+are failed, the PC is permanently unconscious.]
 
 #strong[Warped:] Cannot benefit from magical effects or healing.
 
-#strong[Wracked:] Save. If failed, roll on the table below. If passed, reduce all future
-poison / toxin damage from the same or similar sources by 2 and gain an
-Interesting Scar.
-1. Permanently lose 1 from a random stat.
-2. Permanently lose 1 from all stats.
-3. Lose a random limb and one eye. -1 to range attacks. If both eyes lost, Blind.
-4. Lose 2 from Strength and Constitution. Gain +1 to Intelligence and Wisdom.
-5. Enfeebled. Take double damage from ingested poisons or rotten food.
-6. Heart Pain. Cannot run.
+#injury("Wracked")[reduce all future poison / toxin damage from the same or
+  similar sources by 2 and gain an Interesting Scar.][Permanently lose 1 from a
+  random stat.][Permanently lose 1 from all stats.][Lose a random limb and one
+  eye. -1 to range attacks. If both eyes lost, Blind.][Lose 2 from Strength and
+  Constitution. Gain +1 to Intelligence and Wisdom.][Enfeebled. Take double
+  damage from ingested poisons or rotten food.][Heart Pain. Cannot run.]
 
 #pagebreak()
 
@@ -1033,139 +923,65 @@ To do so, spend d8x50 SP, gain the same amount of XP, then make a save or trigge
 
 If you roll more than you can afford, lose all SP, gain XP equal to SP lost, and roll an event.
 
-#gtable((auto, 1fr,), (left, left,),
-  table.header([#strong[d6]],
-  [#strong[Tavern Carousing Events]]),
-  [1],
+#d6-table([Tavern Carousing Events],
   [You awake beaten and robbed. Lose 2d12 GP.],
-  [2],
   [Horrible hangover. Begin your next adventure with 1d2 Fatigue.],
-  [3],
   [You got in a brawl. Begin your next expedition with 1 Fatigue.],
-  [4],
   [You can’t remember why, but 1-3: guards, 4-6: the local gangs, have started respecting you.],
-  [5],
   [You gain a tattoo. It’s: 1. Terrible, 2. Blasphemous, 3. On your face, 4. Misspelled, 5. Tasteful, 6. Metal],
-  [6],
   [Whose gold is this?  #linebreak() Gain 2d12 GP])
 
-#gtable((auto, 1fr,), (left, left,),
-  table.header([#strong[d6]],
-  [#strong[Library Carousing Events]]),
-  [1],
+#d6-table([Library Carousing Events],
   [A bookshelf fell on you. Start the next expedition with 3 Fatigue.],
-  [2],
   [Stumbled upon forbidden knowledge. Haunted by bad dreams. Start the next expedition with 2 Fatigue.],
-  [3],
   [Eureka! Gain d20 progress toward a skill of your choice.],
-  [4],
   [Found a #link("https://saltygoo.github.io/list/spells")[Random Spell Scroll]!],
-  [5],
   [Met a fellow researcher and gained them as a: 1-2. Rival, 3-4. Friend, 5-6. Potential Romance!],
-  [6],
   [Found a treasure map! Your Referee must tell you about a treasure somewhere near the adventure.])
 
-#gtable((auto, 1fr,), (left, left,),
-  table.header([#strong[d6]],
-  [#strong[Temple Carousing Events]]),
-  [1],
+#d6-table([Temple Carousing Events],
   [Pressured into a larger donation than you expected. Spend 2d12 GP, or lose d20 Favor.],
-  [2],
   [All night vigil. Gain 1d2 Fatigue at the start of your next adventure.],
-  [3],
   [You angered some minor spirit, earning their wrath on your next adventure. Roll their #link("https://chartopia.d12dev.com/chart/9696/")[domain].],
-  [4],
   [You earned 30 Favor (see Faith) with a minor spirit. Roll their #link("https://chartopia.d12dev.com/chart/9696/")[domain].],
-  [5],
   [You caught the eye of a priest or priestess.],
-  [6],
   [Impressed a devotee of the temple. Gain a free hireling for life!])
 
 #pagebreak()
 = THE MARKET
 
+#let market-items = (
+  ([Arrows, 20], [1], [2 SP]),
+  ([Bag], [-], [5 SP]),
+  ([Bolts, 20], [1], [3 SP]),
+  ([Candles, 6], [1/3], [1 SP]),
+  ([Cooking Pots], [1], [3 SP]),
+  ([Crowbar], [1], [3 SP]),
+  ([Garlic], [1/3], [1 SP]),
+  ([Grappling Hook], [1/3], [7 SP]),
+  ([Hammer], [1/3], [2 SP]),
+  ([Heavy Net], [1], [5 SP]),
+  ([Holy Symbol], [1/3], [15 SP]),
+  ([Holy Water], [1/3], [25 SP]),
+  ([Iron Spikes (10)], [1/3], [1 SP]),
+  ([Lantern], [1], [7 SP]),
+  ([Mirror, Steel], [1/3], [5 SP]),
+  ([Oil, 1 Flask], [1/3], [2 SP]),
+  ([Pole, 10 Ft.], [2], [1 SP]),
+  ([Rations, Iron, 3], [1], [1 SP]),
+  ([Rope, 60’], [2], [2 SP]),
+  ([Salt, 1 lb], [1], [1 SP]),
+  ([Tent], [2], [5 SP]),
+  ([Thieves’ Tools], [1/3], [15 SP]),
+  ([Tinder Box], [1/3], [3 SP]),
+  ([Torches, 3], [1], [1 SP]),
+  ([Whip], [1], [5 SP]),
+  ([Wine], [1/3], [2 SP]),
+)
+
 #gtable((1fr, auto, auto,), (left, left, left,),
-  table.header([#strong[ITEM]],
-  [#strong[SLOTS]],
-  [#strong[COST]]),
-  [Arrows, 20],
-  [1],
-  [2 SP],
-  [Bag],
-  [-],
-  [5 SP],
-  [Bolts, 20],
-  [1],
-  [3 SP],
-  [Candles, 6],
-  [1/3],
-  [1 SP],
-  [Cooking Pots],
-  [1],
-  [3 SP],
-  [Crowbar],
-  [1],
-  [3 SP],
-  [Garlic],
-  [1/3],
-  [1 SP],
-  [Grappling Hook],
-  [1/3],
-  [7 SP],
-  [Hammer],
-  [1/3],
-  [2 SP],
-  [Heavy Net],
-  [1],
-  [5 SP],
-  [Holy Symbol],
-  [1/3],
-  [15 SP],
-  [Holy Water],
-  [1/3],
-  [25 SP],
-  [Iron Spikes (10)],
-  [1/3],
-  [1 SP],
-  [Lantern],
-  [1],
-  [7 SP],
-  [Mirror, Steel],
-  [1/3],
-  [5 SP],
-  [Oil, 1 Flask],
-  [1/3],
-  [2 SP],
-  [Pole, 10 Ft.],
-  [2],
-  [1 SP],
-  [Rations, Iron, 3],
-  [1],
-  [1 SP],
-  [Rope, 60’],
-  [2],
-  [2 SP],
-  [Salt, 1 lb],
-  [1],
-  [1 SP],
-  [Tent],
-  [2],
-  [5 SP],
-  [Thieves’ Tools],
-  [1/3],
-  [15 SP],
-  [Tinder Box],
-  [1/3],
-  [3 SP],
-  [Torches, 3],
-  [1],
-  [1 SP],
-  [Whip],
-  [1],
-  [5 SP],
-  [Wine],
-  [1/3],
-  [2 SP])
+  table.header([ITEM], [SLOTS], [COST]),
+  ..market-items.flatten())
 
 #strong[Candles]: Burn for 1 hour each, shedding light in a 10’ radius.
 
